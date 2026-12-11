@@ -1,0 +1,68 @@
+BasedOnStyle: LLVM
+Language: Cpp
+
+# Alignment
+AlignAfterOpenBracket: AlwaysBreak
+AlignConsecutiveMacros: AcrossEmptyLinesAndComments
+AlignConsecutiveAssignments: AcrossEmptyLinesAndComments
+AlignConsecutiveBitFields: AcrossEmptyLinesAndComments
+AlignConsecutiveDeclarations: true
+AlignEscapedNewlines: Left
+AlignOperands: true
+AlignTrailingComments: true
+PointerAlignment: Right
+
+# Allow one-liners for case labels
+AllowShortCaseLabelsOnASingleLine: false
+
+# Indentation
+IndentWidth: 2
+ContinuationIndentWidth: 2
+UseTab: Never
+ColumnLimit: "80"
+IndentPPDirectives: AfterHash
+
+# Always list each argument on its own line
+BinPackArguments: false
+BinPackParameters: false
+ExperimentalAutoDetectBinPacking: false
+AllowAllParametersOfDeclarationOnNextLine: false
+
+# Spaces
+SpaceAfterCStyleCast: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeParens: ControlStatements
+SpaceBeforeRangeBasedForLoopColon: true
+SpaceInEmptyParentheses: false
+SpacesInAngles: false
+SpacesInCStyleCastParentheses: false
+
+AlwaysBreakAfterReturnType: All
+AlwaysBreakTemplateDeclarations: Yes
+
+BreakConstructorInitializers: BeforeColon
+PackConstructorInitializers: Never
+
+BreakBeforeBinaryOperators: NonAssignment
+BreakStringLiterals: "true"
+
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeIsMainRegex: "(Test)?$"
+
+IncludeCategories:
+  - Regex: "^<[^/.]+>$"
+    Priority: 1
+  - Regex: '^<[^/]+\.h>$'
+    Priority: 2
+  - Regex: "^<[^/]+/.*>$"
+    Priority: 3
+  - Regex: '^"[^/]+\.(h|hpp)"$'
+    Priority: 4
+  - Regex: '^".+/.*"$'
+    Priority: 5
+  - Regex: ".*"
+    Priority: 6
+# Misc
+IndentCaseLabels: true
+ReflowComments: true

@@ -1,0 +1,15 @@
+CompileFlags:
+  CompilationDatabase: build/debug
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+
+Index:
+  Background: Build
+  StandardLibrary: No
+
+Completion:
+  AllScopes: true

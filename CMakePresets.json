@@ -1,0 +1,81 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-debug",
+      "configurePreset": "debug",
+      "jobs": 12
+    },
+    {
+      "name": "install-debug",
+      "configurePreset": "debug",
+      "targets": ["install"],
+      "jobs": 12
+    },
+    {
+      "name": "build-release",
+      "configurePreset": "release",
+      "jobs": 12
+    },
+    {
+      "name": "install-release",
+      "configurePreset": "release",
+      "targets": ["install"],
+      "jobs": 12
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug-ci",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "debug"
+        },
+        {
+          "type": "build",
+          "name": "build-debug"
+        }
+      ]
+    },
+    {
+      "name": "release-ci",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "release"
+        },
+        {
+          "type": "build",
+          "name": "build-release"
+        }
+      ]
+    }
+  ]
+}

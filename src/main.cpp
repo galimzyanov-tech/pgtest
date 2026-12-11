@@ -1,7 +1,11 @@
 // Copyright 2026 Galimzyanov Kirill
 // SPDX-License-Identifier: Apache-2.0
 
-#include <yaml-cpp/yaml.h>
+#include <iostream>
+
+#include "pgtest/version.hpp"
 
 int
-main() {}
+main() {
+  std::cout << PGTEST_VERSION_STRING << std::endl;
+}

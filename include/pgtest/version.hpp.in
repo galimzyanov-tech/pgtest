@@ -1,0 +1,13 @@
+// Copyright 2026 Galimzyanov Kirill
+// SPDX-License-Identifier: Apache-2.0
+
+#pragma once
+
+// clang-format off
+#define PGTEST_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define PGTEST_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define PGTEST_VERSION_PATCH @PROJECT_VERSION_PATCH@
+#define PGTEST_VERSION "@PROJECT_VERSION@"
+// clang-format on
+
+#define PGTEST_VERSION_STRING "pgtest " PGTEST_VERSION

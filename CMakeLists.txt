@@ -26,6 +26,16 @@ set(CMAKE_CXX_MODULE_STD OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # -----------------------------------------------------------------------------
+# Конфигурация файлов
+# -----------------------------------------------------------------------------
+
+configure_file(
+  ${PGTEST_INCLUDE_DIR}/pgtest/version.hpp.in
+  ${CMAKE_BINARY_DIR}/generated/pgtest/version.hpp
+  @ONLY
+)
+
+# -----------------------------------------------------------------------------
 # Исполняемый файл pgtest (cli)
 # -----------------------------------------------------------------------------
 
@@ -38,6 +48,7 @@ add_executable(pgtest ${_SOURCES})
 target_include_directories(pgtest
   PRIVATE
     ${PGTEST_INCLUDE_DIR}
+    ${CMAKE_BINARY_DIR}/generated
 )
 
 # -----------------------------------------------------------------------------

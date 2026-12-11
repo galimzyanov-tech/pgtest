@@ -72,3 +72,6 @@ Debug*
 
 # MacOS
 .DS_Store
+
+# Conan
+CMakeUserPresets.json

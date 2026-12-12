@@ -3,7 +3,7 @@
 
 # examples/suites/factory_smoke.yaml
 api_version: "0.1"
-suite_id: "factory_smoke"
+id: "factory_smoke"
 description: "Factory smoke for demo_board"
 
 environment:

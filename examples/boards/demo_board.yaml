@@ -3,7 +3,7 @@
 
 # examples/boards/demo_board.yaml
 api_version: "0.1"
-board_id: "demo_board"
+id: "demo_board"
 description: "Demo board PG Test"
 
 transports:

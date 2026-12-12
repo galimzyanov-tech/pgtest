@@ -3,7 +3,7 @@
 
 # examples/blocks/power_up_default.yaml
 api_version: "0.1"
-block_id: "power_up_default"
+id: "power_up_default"
 
 sequence:
   - name: "Power up"

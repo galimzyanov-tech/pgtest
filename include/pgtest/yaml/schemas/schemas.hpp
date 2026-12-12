@@ -30,10 +30,12 @@ private:
   std::string m_description;
 };
 
-class schema_board_t : schema_base_t {};
+class schema_board_t : public schema_base_t {
+private:
+};
 
-class schema_suite_t : schema_base_t {};
+class schema_suite_t : public schema_base_t {};
 
-class schema_limit_t : schema_base_t {};
+class schema_limit_t : public schema_base_t {};
 
-class schema_block_t : schema_base_t {};
+class schema_block_t : public schema_base_t {};

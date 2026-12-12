@@ -1,7 +1,7 @@
 // Copyright 2026 Galimzyanov Kirill
 // SPDX-License-Identifier: Apache-2.0
 
-#include "pgtest/yaml/schemas.hpp"
+#include "pgtest/yaml/schemas/schemas.hpp"
 
 #include <cassert>
 #include <stdexcept>

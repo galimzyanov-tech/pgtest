@@ -75,3 +75,4 @@ Debug*
 
 # Conan
 CMakeUserPresets.json
+.aider*

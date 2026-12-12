@@ -1,3 +1,6 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
 # examples/suites/factory_smoke.yaml
 api_version: "0.1"
 suite_id: "factory_smoke"

@@ -1,3 +1,6 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
 # examples/blocks/power_up_default.yaml
 api_version: "0.1"
 block_id: "power_up_default"

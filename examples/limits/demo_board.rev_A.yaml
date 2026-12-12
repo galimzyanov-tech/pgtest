@@ -1,0 +1,18 @@
+# examples/limits/demo_board.rev_A.yaml
+api_version: "0.1"
+board_id: "demo_board"
+revision: "A"
+
+limits:
+  vcc_main:
+    value: 3.3
+    unit: "V"
+    tolerance_pct: 5
+  short_to_gnd:
+    min: 500
+    unit: "kOhm"
+    max: .inf
+  pwm_freq:
+    value: 1000
+    unit: "Hz"
+    tolerance_pct: 5

@@ -179,7 +179,7 @@ limits:
 
 ```yaml
 # /blocks/power_up_default.yaml
-api_version: "0.2"
+api_version: "0.1"
 block_id: "power_up_default"
 sequence:
   - name: "Подача питания"

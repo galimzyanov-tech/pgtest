@@ -51,11 +51,11 @@ transports:
 
 flasher:
   type: command
-  command: "stm32flash -w {firmware} -v {port}"
+  command: "stm32flash -w {{ firmware }} -v {{ port }}"
 
 reset:
   type: command
-  command: "stm32flash -R {port}"
+  command: "stm32flash -R {{ port }}"
 
 vars: # значения по умолчанию, переопределяются CLI
   image: "demo_board_v1.0.bin"

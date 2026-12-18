@@ -18,30 +18,6 @@ PG Test - host-side инструмент, который управляет пр
 6. сохраняет raw log;
 7. формирует отчет (JSON, CSV, HTML).
 
-Тестовые сценарии описываются декларативно в YAML:
-
-```yaml
-tests:
-  - id: boot
-    name: Boot check
-    steps:
-      - action: reset
-      - action: expect
-        from: uart0
-        pattern: "BOOT_OK"
-        timeout_ms: 3000
-```
-
-Быстрый старт:
-
-```bash
-pgtest run \
-    --board examples/boards/demo_board.yaml \
-    --suite examples/suites/factory_smoke.yaml \
-    --serial-number SN-000001 \
-    --out reports/SN-000001
-```
-
 PG Test не заменяет прошивку, unit-test framework или измерительную
 оснастку - он организует процесс запуска, контроля и документирования тестов.
 
@@ -80,4 +56,4 @@ PG Test не заменяет прошивку, unit-test framework или из�
 
 ---
 
-© 2026 «Галимзянов Тех»
+[© 2026 «Галимзянов Тех»](https://galimzyanov.tech/?utm_source=github&utm_medium=readme&utm_campaign=pgtest)

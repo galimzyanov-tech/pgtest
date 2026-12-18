@@ -1,9 +1,9 @@
 // Copyright 2026 Galimzyanov Kirill
 // SPDX-License-Identifier: Apache-2.0
 
-#pragma once
-
 #include "pgtest/yaml/parser.hpp"
+
+#include "pgtest/version.hpp"
 
 namespace pgtest::yaml {
 
@@ -15,7 +15,7 @@ parse_metadata(const YAML::Node &node) {
   result.id          = required<std::string>(node, "id");
   result.description = node["description"].as<std::string>("");
 
-  if (result.api_version != PGTEST_API_VERSION) {
+  if (result.api_version != std::to_string(PGTEST_YAML_API_VERSION)) {
     throw std::runtime_error("Unsupported API version: " + result.api_version);
   }
 

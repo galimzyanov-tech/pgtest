@@ -1,8 +1,6 @@
 // Copyright 2026 Galimzyanov Kirill
 // SPDX-License-Identifier: Apache-2.0
 
-#pragma once
-
 #include "pgtest/runner/channel.hpp"
 
 #include "pgtest/core/types.hpp"

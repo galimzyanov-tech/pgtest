@@ -18,6 +18,10 @@ struct metadata_t {
   std::string description;
 };
 
-using variables_t = std::map<std::string, std::string>;
+using variables_t    = std::map<std::string, std::string>;
+
+using milliseconds_t = std::chrono::milliseconds;
+using clock_t        = std::chrono::steady_clock;
+using deadline_t     = clock_t::time_point;
 
 } // namespace pgtest

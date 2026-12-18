@@ -8,9 +8,9 @@
 #include <string>
 #include <variant>
 
-namespace pgtest {
+#include "pgtest/core/types.hpp"
 
-using milliseconds_t = std::chrono::milliseconds;
+namespace pgtest {
 
 struct reset_action_t {
   std::string method;

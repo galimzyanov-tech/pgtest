@@ -1,0 +1,41 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
+# examples/suites/factory_smoke.yaml
+api_version: "0.1"
+id: "factory_smoke"
+description: "Factory smoke for demo_board"
+
+environment:
+  uart_baud: 115200
+
+include:
+  - "../blocks/power_up_default.yaml"
+
+sequence:
+  - name: "Reset board"
+    action: reset
+    params:
+      method: "command"
+
+  - name: "Check start up"
+    action: expect
+    transport: "uart0"
+    pattern: "BOOT_OK"
+    timeout_ms: 3000
+    on_fail:
+      code: no_match
+      message: "The board didn't tell abourt starting... for {{ params.timeout_ms }} ms"
+
+  - name: "Check a firmware version"
+    action: send
+    transport: "uart0"
+    send: "version\n"
+  - name: "Version's answer"
+    action: expect
+    transport: "uart0"
+    pattern: "FW v{{ board.vars.expected_version }}"
+    timeout_ms: 1000
+    on_fail:
+      code: no_match
+      message: "The received version is not the expected one. The expected is {{ board.vars.expected_version }}"

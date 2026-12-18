@@ -113,7 +113,7 @@ sequence:
 | action     | enum   | да                   | см. §6                            |
 | transport  | string | для uart-шагов       | ссылка на transports              |
 | pattern    | string | для expect           | подстановки разрешены             |
-| timeout_ms | int    | для expect/send/wait | только host-time (см. arch §6)    |
+| timeout_ms | int    | для expect/send/wait | только host-time                  |
 | on_fail    | map    | нет                  | `{ code: enum, message: string }` |
 | params     | map    | по действию          | не содержит допусков              |
 
@@ -195,7 +195,7 @@ sequence:
 
 ## 10. on_fail — правила
 
-1. `code` — значение из закрытого enum (см. StepResult, arch §5.2).
+1. `code` — значение из закрытого enum.
 2. `message` — шаблон с подстановками; отображается оператору.
 3. Если on_fail не задан, применяются системные сообщения по коду.
 

@@ -9,9 +9,6 @@ description: "Factory smoke for demo_board"
 environment:
   uart_baud: 115200
 
-include:
-  - "../blocks/power_up_default.yaml"
-
 sequence:
   - name: "Reset board"
     action: reset

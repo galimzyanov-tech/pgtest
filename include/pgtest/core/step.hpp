@@ -14,6 +14,7 @@ namespace pgtest {
 
 struct reset_action_t {
   std::string method;
+  std::string command{};
 };
 
 struct send_action_t {
@@ -35,6 +36,7 @@ struct wait_action_t {
 struct flash_action_t {
   std::string firmware;
   bool        verify = true;
+  std::string command{};
 };
 
 using action_t = std::variant<

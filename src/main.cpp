@@ -3,18 +3,22 @@
 
 #include <iostream>
 
-#include "pgtest/core/board.hpp"
-#include "pgtest/version.hpp"
+#include "pgtest/yaml/parser.hpp"
 
 int
 main() {
-  std::cout << PGTEST_VERSION_STRING << std::endl;
+  const std::filesystem::path file = "examples/boards/demo_board.yaml";
 
-  pgtest::board_t board;
-  board.metadata.id = "demo_board";
+  try {
+    const auto node     = pgtest::yaml::load_file(file);
+    const auto metadata = pgtest::yaml::parse_metadata(node, file);
 
-  board.transports.emplace(
-    "uart0", pgtest::serial_config_t{.port = "COM7", .baudrate = 115200});
+    std::cout << metadata.id << std::endl;
+    std::cout << metadata.api_version << std::endl;
+  } catch (const pgtest::yaml::parse_error_t &e) {
+    std::cerr << e.what() << std::endl;
+    return 2;
+  }
 
-  return EXIT_SUCCESS;
+  return 0;
 }

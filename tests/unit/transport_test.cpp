@@ -1,3 +1,6 @@
+// Copyright 2026 Galimzyanov Kirill
+// SPDX-License-Identifier: Apache-2.0
+
 #include "catch2/catch_test_macros.hpp"
 #include "pgtest/ports/transport.hpp"
 #include "pgtest/runner/channel.hpp"

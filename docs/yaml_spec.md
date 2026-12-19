@@ -51,11 +51,11 @@ transports:
 
 flasher:
   type: command
-  command: "stm32flash -w {firmware} -v {port}"
+  command: "stm32flash -w {{ firmware }} -v {{ port }}"
 
 reset:
   type: command
-  command: "stm32flash -R {port}"
+  command: "stm32flash -R {{ port }}"
 
 vars: # значения по умолчанию, переопределяются CLI
   image: "demo_board_v1.0.bin"
@@ -107,15 +107,16 @@ sequence:
 
 ## 5. Правила для шагов
 
-| Поле       | Тип    | Обязательное         | Примечание                        |
-| ---------- | ------ | -------------------- | --------------------------------- |
-| name       | string | да                   | человекочитаемое имя              |
-| action     | enum   | да                   | см. §6                            |
-| transport  | string | для uart-шагов       | ссылка на transports              |
-| pattern    | string | для expect           | подстановки разрешены             |
-| timeout_ms | int    | для expect/send/wait | только host-time (см. arch §6)    |
-| on_fail    | map    | нет                  | `{ code: enum, message: string }` |
-| params     | map    | по действию          | не содержит допусков              |
+| Поле       | Тип    | Обязательное    | Примечание                        |
+| ---------- | ------ | --------------- | --------------------------------- |
+| name       | string | да              | человекочитаемое имя              |
+| action     | enum   | да              | см. §6                            |
+| transport  | string | для uart-шагов  | ссылка на transports              |
+| pattern    | string | для expect      | подстановки разрешены             |
+| timeout_ms | int    | для expect/send | Максимальное ожидание, строго > 0 |
+| time_ms    | int    | для wait        | Минимальная задержка, строго > 0  |
+| on_fail    | map    | нет             | `{ code: enum, message: string }` |
+| params     | map    | по действию     | не содержит допусков              |
 
 ## 6. Реестр действий (MVP)
 
@@ -195,7 +196,7 @@ sequence:
 
 ## 10. on_fail — правила
 
-1. `code` — значение из закрытого enum (см. StepResult, arch §5.2).
+1. `code` — значение из закрытого enum.
 2. `message` — шаблон с подстановками; отображается оператору.
 3. Если on_fail не задан, применяются системные сообщения по коду.
 

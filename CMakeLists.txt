@@ -56,9 +56,20 @@ target_include_directories(pgtest
 # -----------------------------------------------------------------------------
 
 find_package(yaml-cpp CONFIG REQUIRED)
+find_package(CLI11 CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(asio CONFIG REQUIRED)
+find_package(Boost CONFIG REQUIRED)
+find_package(kainjow_mustache CONFIG REQUIRED)
+
 target_link_libraries(pgtest
   PRIVATE
     yaml-cpp::yaml-cpp
+    CLI11::CLI11
+    nlohmann_json::nlohmann_json
+    asio::asio
+    Boost::headers
+    kainjow_mustache::kainjow_mustache
 )
 
 # -----------------------------------------------------------------------------
@@ -68,16 +79,35 @@ target_link_libraries(pgtest
 include(CTest)
 
 if(BUILD_TESTING)
+  find_package(Catch2 3 CONFIG REQUIRED)
+
   file(GLOB_RECURSE _TESTS_SOURCES CONFIGURE_DEPENDS
     ${PGTEST_TESTS_DIR}/*.cpp
+    ${PGTEST_SOURCE_DIR}/*.cpp
   )
+  list(FILTER _TESTS_SOURCES EXCLUDE REGEX "${PGTEST_SOURCE_DIR}/main\\.cpp$")
 
   add_executable(pgtest_tests ${_TESTS_SOURCES})
+
+  target_include_directories(pgtest_tests
+  PRIVATE
+    ${PGTEST_INCLUDE_DIR}
+    ${CMAKE_BINARY_DIR}/generated
+)
 
   target_link_libraries(pgtest_tests
     PRIVATE
       yaml-cpp::yaml-cpp
+      CLI11::CLI11
+      nlohmann_json::nlohmann_json
+      asio::asio
+      Boost::headers
+      kainjow_mustache::kainjow_mustache
+      Catch2::Catch2WithMain
   )
+
+  include(Catch)
+  catch_discover_tests(pgtest_tests)
 endif()
 
 # -----------------------------------------------------------------------------

@@ -3,7 +3,7 @@
 
 # examples/boards/demo_board.yaml
 api_version: "0.1"
-board_id: "demo_board"
+id: "demo_board"
 description: "Demo board PG Test"
 
 transports:
@@ -18,11 +18,11 @@ transports:
 
 flasher:
   type: command
-  command: "stm32flash -w {firmware} -v {port}"
+  command: "stm32flash -w {{ firmware }} -v {{ port }}"
 
 reset:
   type: command
-  command: "stm32flash -R {port}"
+  command: "stm32flash -R {{ port }}"
 
 vars:
   image: "demo_board_v1.0.bin"

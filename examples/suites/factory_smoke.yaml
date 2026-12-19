@@ -3,14 +3,11 @@
 
 # examples/suites/factory_smoke.yaml
 api_version: "0.1"
-suite_id: "factory_smoke"
+id: "factory_smoke"
 description: "Factory smoke for demo_board"
 
 environment:
   uart_baud: 115200
-
-include:
-  - "../blocks/power_up_default.yaml"
 
 sequence:
   - name: "Reset board"
@@ -31,6 +28,8 @@ sequence:
     action: send
     transport: "uart0"
     send: "version\n"
+    timeout_ms: 1000
+
   - name: "Version's answer"
     action: expect
     transport: "uart0"

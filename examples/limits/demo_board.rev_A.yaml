@@ -3,6 +3,7 @@
 
 # examples/limits/demo_board.rev_A.yaml
 api_version: "0.1"
+id: "limit_demo_board"
 board_id: "demo_board"
 revision: "A"
 

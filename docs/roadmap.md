@@ -6,13 +6,14 @@
 
 | Фича                    | Описание                                                   | Критерий приёмки                                           |
 | ----------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| CLI run/validate        | `pgtest run --board … --suite … --serial-number … --out …` | запуск из терминала, exit code по §5.1 arch                |
+| CLI run/validate        | `pgtest run --board … --suite … --serial-number … --out …` | запуск из терминала, exit code                             |
 | Парсер YAML             | board.yaml + suite.yaml, единый dialect                    | невалидные файлы дают понятную ошибку (файл, строка, ключ) |
 | Подстановки             | {{ … }} с приоритетом scopes                               | пример с переопределением через --var работает             |
 | Transport serial        | UART через asio, raw-лог                                   | обмен с реальной платой, лог пишется                       |
 | reset (command)         | внешняя команда из board.yaml                              | плата перезагружается                                      |
 | flash (command_flasher) | внешняя команда прошивки                                   | прошивка ставится, verify сверяется                        |
 | expect/send/wait        | базовые шаги                                               | demo_suite проходит на плате PASS                          |
+| shell-шаг               | запуск утилиты, парсинг exit code                          |                                                            |
 | StepResult/RunResult    | единые контракты                                           | result.json корректен при каждом статусе                   |
 | Отчёты                  | JSON + HTML из одного источника (A9)                       | HTML читается без внешних зависимостей                     |
 | Тесты ядра              | GoogleTest/Catch2, эмулятор платы по TCP/PTY               | ctest зелёный в CI                                         |
@@ -33,7 +34,6 @@
 | Полная валидация YAML против schemas/ | все примеры проходят; сознательно битые — падают |
 | JSON-RPC plugin bridge v1.0           | Python-плагин-эхо работает end-to-end            |
 | pgtest-plugin-python (PyPI SDK)       | пользовательский Transport на Python за вечер    |
-| shell-шаг                             | запуск утилиты, парсинг exit code                |
 | Raw-лог: формат зафиксирован          | выбран текст или JSONL, документирован           |
 
 ## Фаза 0.3 — Лимиты и измерения

@@ -6,17 +6,18 @@
 #include <optional>
 #include <variant>
 
+#include "pgtest/core/constants.hpp"
 #include "pgtest/core/types.hpp"
 
 namespace pgtest {
 
 struct serial_config_t {
   std::string port;
-  unsigned    baudrate  = 115200;
-  unsigned    data_bits = 8;
-  unsigned    stop_bits = 1;
-  std::string parity    = "none";
-  bool        log       = true;
+  unsigned    baudrate  = constans::SERIAL_CONFIG_BAUDRATE_DEFAULT;
+  unsigned    data_bits = constans::SERIAL_CONFIG_DATA_BITS_DEFAULT;
+  unsigned    stop_bits = constans::SERIAL_CONFIG_STOP_BITS_DEFAULT;
+  std::string parity    = std::string(constans::SERIAL_CONFIG_PARITY_DEFAULT);
+  bool        log       = constans::SERIAL_CONFIG_LOG_DEFAULT;
 };
 
 struct tcp_config_t {

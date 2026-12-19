@@ -3,6 +3,7 @@
 
 #include "pgtest/yaml/parser.hpp"
 
+#include "pgtest/core/constants.hpp"
 #include "pgtest/version.hpp"
 
 namespace pgtest::yaml {
@@ -37,9 +38,8 @@ parse_action(const YAML::Node &node) {
     return send_action_t{
       .transport = required<std::string>(node, "transport"),
       .data      = required<std::string>(node, "send"),
-      // @TODO(galimzyanov, 19/12/26): Вынести все константы в макросы или
-      // констатные переменные
-      .timeout   = milliseconds_t{node["timeout_ms"].as<int>(1000)}};
+      .timeout   = milliseconds_t{
+        node["timeout_ms"].as<int>(constans::SEND_ACTION_TIMEOUT_DEFAULT)}};
   }
 
   if (action == "wait") {

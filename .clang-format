@@ -66,3 +66,6 @@ IncludeCategories:
 # Misc
 IndentCaseLabels: true
 ReflowComments: true
+
+# Comment
+FixNamespaceComments: true

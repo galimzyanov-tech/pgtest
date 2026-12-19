@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include <chrono>
+#include <deque>
 
 #include "pgtest/core/types.hpp"
 
@@ -30,6 +30,23 @@ public:
 // транспортных классов
 class serial_transport_t : public i_transport_t {};
 class tcp_transport_t : public i_transport_t {};
-class fake_transport_t : public i_transport_t {};
+
+class fake_transport_t : public i_transport_t {
+public:
+  std::deque<std::string>  incoming;
+  std::vector<std::string> outgoing;
+
+  void
+  open() override;
+
+  void
+  close() noexcept override;
+
+  bool
+  write_all(const std::string &data, deadline_t deadline) override;
+
+  std::optional<std::string>
+  read_some(deadline_t deadline) override;
+};
 
 } // namespace pgtest::ports

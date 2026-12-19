@@ -20,7 +20,7 @@ PG Test запускает испытания embedded-устройств на �
 ### 1.2. Модели и YAML
 
 - [x] Выделить pgtest_core и pgtest_yaml, подключить Catch2 и регистрацию CTest. Проверить ctest -N в Debug и Release.
-- [ ] Заменить пустую иерархию схем на Metadata, Board, Suite, Step и std::variant для Flash, Reset, Send, Expect, Wait. YAML::Node оставить в парсере.
+- [x] Заменить пустую иерархию схем на Metadata, Board, Suite, Step и std::variant для Flash, Reset, Send, Expect, Wait. YAML::Node оставить в парсере.
 - [ ] Заменить assert и конструирование исключений без throw на проверяемые ошибки со строкой, файлом и ключом.
 - [ ] Проверить отсутствие id, неподдерживаемую версию, табуляцию, повтор имён, неизвестные поля и некорректное время.
 

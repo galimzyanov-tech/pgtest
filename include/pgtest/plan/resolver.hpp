@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <string_view>
+
 #include "pgtest/core/types.hpp"
 
 namespace pgtest::plan {

@@ -12,6 +12,8 @@
 
 namespace pgtest::yaml {
 
+using node_ref_t = const YAML::Node &;
+
 template <typename T>
 T
 required(node_ref_t a_node, const std::string &a_key) {

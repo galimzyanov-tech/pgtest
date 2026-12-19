@@ -4,6 +4,7 @@
 #pragma once
 
 #include <filesystem>
+#include <vector>
 
 #include "pgtest/core/step.hpp"
 #include "pgtest/core/types.hpp"

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "pgtest/ports/flasher.hpp"
 #include "pgtest/ports/reset.hpp"
 #include "pgtest/runner/channel.hpp"

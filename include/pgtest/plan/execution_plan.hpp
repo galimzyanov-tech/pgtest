@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include "pgtest/core/board.hpp"
 #include "pgtest/core/step.hpp"
 

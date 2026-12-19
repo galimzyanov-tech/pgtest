@@ -8,6 +8,7 @@
 namespace pgtest::runner {
 
 class channel_t {
+public:
   explicit channel_t(ports::i_transport_t &transport);
 
   bool

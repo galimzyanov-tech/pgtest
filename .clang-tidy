@@ -47,6 +47,8 @@ CheckOptions:
     value: "s_"
   - key: readability-identifier-naming.ParameterCase
     value: lower_case
+  - key: readability-identifier-naming.ParameterCasePrefix
+    value: "a_"
   - key: readability-magic-numbers.IgnoredIntegerValues
     value: "0;1;2"
 

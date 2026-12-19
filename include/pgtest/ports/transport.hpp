@@ -20,10 +20,10 @@ public:
   close() noexcept = 0;
 
   virtual bool
-  write_all(const std::string &data, deadline_t deadline) = 0;
+  write_all(const std::string &a_data, deadline_t a_deadline) = 0;
 
   virtual std::optional<std::string>
-  read_some(deadline_t deadline) = 0;
+  read_some(deadline_t a_deadline) = 0;
 };
 
 // @TODO(galimzyanov, 19/12/26): Реализовать в будущем реализацию следующих
@@ -43,10 +43,10 @@ public:
   close() noexcept override;
 
   bool
-  write_all(const std::string &data, deadline_t deadline) override;
+  write_all(const std::string &a_data, deadline_t a_deadline) override;
 
   std::optional<std::string>
-  read_some(deadline_t deadline) override;
+  read_some(deadline_t a_deadline) override;
 };
 
 } // namespace pgtest::ports

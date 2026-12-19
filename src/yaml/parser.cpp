@@ -9,12 +9,12 @@
 namespace pgtest::yaml {
 
 metadata_t
-parse_metadata(const YAML::Node &node) {
+parse_metadata(node_ref_t a_node) {
   metadata_t result;
 
-  result.api_version = required<std::string>(node, "api_version");
-  result.id          = required<std::string>(node, "id");
-  result.description = node["description"].as<std::string>("");
+  result.api_version = required<std::string>(a_node, "api_version");
+  result.id          = required<std::string>(a_node, "id");
+  result.description = a_node["description"].as<std::string>("");
 
   if (result.api_version != std::to_string(PGTEST_YAML_API_VERSION)) {
     throw std::runtime_error("Unsupported API version: " + result.api_version);
@@ -24,27 +24,27 @@ parse_metadata(const YAML::Node &node) {
 }
 
 action_t
-parse_action(const YAML::Node &node) {
-  const auto action = required<std::string>(node, "action");
+parse_action(node_ref_t a_node) {
+  const auto action = required<std::string>(a_node, "action");
 
   if (action == "expect") {
     return expect_action_t{
-      .transport = required<std::string>(node, "transport"),
-      .pattern   = required<std::string>(node, "pattern"),
-      .timeout   = milliseconds_t{required<int>(node, "timeout_ms")}};
+      .transport = required<std::string>(a_node, "transport"),
+      .pattern   = required<std::string>(a_node, "pattern"),
+      .timeout   = milliseconds_t{required<int>(a_node, "timeout_ms")}};
   }
 
   if (action == "send") {
     return send_action_t{
-      .transport = required<std::string>(node, "transport"),
-      .data      = required<std::string>(node, "send"),
+      .transport = required<std::string>(a_node, "transport"),
+      .data      = required<std::string>(a_node, "send"),
       .timeout   = milliseconds_t{
-        node["timeout_ms"].as<int>(constans::SEND_ACTION_TIMEOUT_DEFAULT)}};
+        a_node["timeout_ms"].as<int>(constans::SEND_ACTION_TIMEOUT_DEFAULT)}};
   }
 
   if (action == "wait") {
     return wait_action_t{
-      .duration = milliseconds_t{required<int>(node, "time_ms")}};
+      .duration = milliseconds_t{required<int>(a_node, "time_ms")}};
   }
 
   throw std::runtime_error("Unsupported action: " + action);

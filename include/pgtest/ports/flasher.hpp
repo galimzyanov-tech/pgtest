@@ -15,9 +15,9 @@ public:
 
   virtual void
   flash(
-    const std::filesystem::path &firmware,
-    bool                         verify,
-    deadline_t                   deadline) = 0;
+    const std::filesystem::path &a_firmware,
+    bool                         a_verify,
+    deadline_t                   a_deadline) = 0;
 };
 
 // @TODO(galimzynov, 19/12/26): Реализовать в будущем следующие классы прошивки

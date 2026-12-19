@@ -12,13 +12,13 @@ void
 fake_transport_t::close() noexcept {}
 
 bool
-fake_transport_t::write_all(const std::string &data, deadline_t deadline) {
-  outgoing.push_back(data);
+fake_transport_t::write_all(const std::string &a_data, deadline_t a_deadline) {
+  outgoing.push_back(a_data);
   return true;
 }
 
 std::optional<std::string>
-fake_transport_t::read_some(deadline_t deadline) {
+fake_transport_t::read_some(deadline_t a_deadline) {
   if (incoming.empty()) {
     return std::nullopt;
   }

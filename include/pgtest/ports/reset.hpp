@@ -12,7 +12,7 @@ public:
   virtual ~i_reset_t() = default;
 
   virtual void
-  reset(deadline_t deadline) = 0;
+  reset(deadline_t a_deadline) = 0;
 };
 
 // @TODO(galimzyanov, 19/12/26): Реализовать в будущем следующие классы сброса

@@ -1,0 +1,11 @@
+flowchart TD
+ A["CLI · validate / run"] --> B["YAML Loader → Validator"]
+ B --> C["PlanBuilder → ExecutionPlan"]
+ C -->|validate| V["Диагностика"]
+ C -->|run| D["TestRunner → StepExecutor"]
+ D --> F["Serial / TCP"]
+ D --> G["Flash / Reset"]
+ D --> H["PluginHost"]
+ F --> I["Raw log"]
+ D --> J["StepResult → RunResult"]
+ J --> K["result.json"] --> L["report.html"]

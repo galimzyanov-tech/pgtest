@@ -107,15 +107,16 @@ sequence:
 
 ## 5. Правила для шагов
 
-| Поле       | Тип    | Обязательное         | Примечание                        |
-| ---------- | ------ | -------------------- | --------------------------------- |
-| name       | string | да                   | человекочитаемое имя              |
-| action     | enum   | да                   | см. §6                            |
-| transport  | string | для uart-шагов       | ссылка на transports              |
-| pattern    | string | для expect           | подстановки разрешены             |
-| timeout_ms | int    | для expect/send/wait | только host-time                  |
-| on_fail    | map    | нет                  | `{ code: enum, message: string }` |
-| params     | map    | по действию          | не содержит допусков              |
+| Поле       | Тип    | Обязательное    | Примечание                        |
+| ---------- | ------ | --------------- | --------------------------------- |
+| name       | string | да              | человекочитаемое имя              |
+| action     | enum   | да              | см. §6                            |
+| transport  | string | для uart-шагов  | ссылка на transports              |
+| pattern    | string | для expect      | подстановки разрешены             |
+| timeout_ms | int    | для expect/send | Максимальное ожидание, строго > 0 |
+| time_ms    | int    | для wait        | Минимальная задержка, строго > 0  |
+| on_fail    | map    | нет             | `{ code: enum, message: string }` |
+| params     | map    | по действию     | не содержит допусков              |
 
 ## 6. Реестр действий (MVP)
 

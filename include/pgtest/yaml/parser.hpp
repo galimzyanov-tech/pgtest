@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <iostream>
+
 #include <yaml-cpp/yaml.h>
 
 #include "pgtest/core/board.hpp"
@@ -25,6 +27,9 @@ fail(
 
 YAML::Node
 load_file(file_ref_t a_file);
+
+YAML::Node
+load_stream(std::istream &a_stream, file_ref_t a_file = "<memory>");
 
 template <typename T>
 T
@@ -64,13 +69,13 @@ action_t
 parse_action(node_ref_t a_node, file_ref_t a_file = "<memory>");
 
 board_t
-parse_board(node_ref_t a_node);
+parse_board(node_ref_t a_node, file_ref_t a_file = "<memory>");
 
 suite_t
-parse_suite(node_ref_t a_node);
+parse_suite(node_ref_t a_node, file_ref_t a_file = "<memory>");
 
 step_t
-parse_step(node_ref_t a_node);
+parse_step(node_ref_t a_node, file_ref_t a_file = "<memory>");
 
 // @TODO(galimzyanov, 19/12/26): В будущем необходимо реализовать: {
 // block_t parse_block(node_ref_t node);

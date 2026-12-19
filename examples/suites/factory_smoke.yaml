@@ -28,6 +28,8 @@ sequence:
     action: send
     transport: "uart0"
     send: "version\n"
+    timeout_ms: 1000
+
   - name: "Version's answer"
     action: expect
     transport: "uart0"

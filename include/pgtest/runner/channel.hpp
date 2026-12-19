@@ -12,6 +12,11 @@ public:
   explicit channel_t(ports::i_transport_t &transport);
 
   bool
+  send(const std::string &a_data, milliseconds_t a_timeout) {
+    return transport_.write_all(a_data, clock_t::now() + a_timeout);
+  }
+
+  bool
   expect(const std::string &pattern, milliseconds_t timeout);
 
 private:

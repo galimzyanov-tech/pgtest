@@ -16,34 +16,17 @@ struct step_result_t {
   error_code_t   code   = error_code_t::none;
   std::string    message;
   milliseconds_t duration{0};
-
-  // @TODO(galimzyanov, 19/12/26): Реализовать фабричные методы pass(),
-  // timeout(), skip() и другие.
 };
 
 class step_executor_t {
 public:
-  explicit step_executor_t(run_context_t &context);
+  explicit step_executor_t(run_context_t &a_context)
+      : context_(a_context) {}
 
   step_result_t
-  execute(const step_t &step);
+  execute(const step_t &a_step);
 
 private:
-  step_result_t
-  execute_action(const expect_action_t &action);
-
-  step_result_t
-  execute_action(const send_action_t &action);
-
-  step_result_t
-  execute_action(const reset_action_t &action);
-
-  step_result_t
-  execute_action(const wait_action_t &action);
-
-  step_result_t
-  execute_action(const flash_action_t &action);
-
   run_context_t &context_;
 };
 

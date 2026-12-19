@@ -3,9 +3,12 @@
 
 #pragma once
 
+#include <functional>
 #include <vector>
 
 #include "pgtest/core/status.hpp"
+#include "pgtest/plan/execution_plan.hpp"
+#include "pgtest/report/event_sink.hpp"
 #include "pgtest/runner/step_executor.hpp"
 
 namespace pgtest::runner {
@@ -24,8 +27,15 @@ struct run_result_t {
 
 class runner_t {
 public:
-  void
-  run();
+  using execute_t = std::function<step_result_t(const step_t &)>;
+
+  run_result_t
+  run(
+    const plan::execution_plan_t &a_plan,
+    const std::string            &a_run_id,
+    const std::string            &a_serial,
+    const execute_t              &a_execute,
+    report::i_event_sink         &a_sink) const;
 };
 
 } // namespace pgtest::runner

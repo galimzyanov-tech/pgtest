@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant R as Runner
+ participant U as UART
+ participant T as Утилита сброса
+ participant D as Плата
+ alt Независимый reset
+ R->>U: Открыть порт и начать приём
+ R->>T: Сбросить плату
+ T->>D: Reset
+ D-->>U: BO + OT_OK + READY
+ U-->>R: BOOT_OK, сохранить остаток
+ else Общий COM-порт
+ R->>U: Завершить чтение и закрыть
+ R->>T: Передать порт утилите
+ T->>D: Reset
+ T-->>R: Процесс завершён, порт свободен
+ R->>U: Открыть повторно
+ R->>D: Запросить состояние по UART
+ D-->>R: Ответ на запрос
+ end

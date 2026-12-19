@@ -1,0 +1,7 @@
+flowchart LR
+ A["BO"] --> D["RX-буфер"]
+ B["OT_"] --> D
+ C["OK + READY"] --> D
+ D --> E["Найден BOOT_OK"]
+ E --> F["Шаг завершён"]
+ E --> G["READY остаётся в буфере"]

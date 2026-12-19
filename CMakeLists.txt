@@ -83,9 +83,17 @@ if(BUILD_TESTING)
 
   file(GLOB_RECURSE _TESTS_SOURCES CONFIGURE_DEPENDS
     ${PGTEST_TESTS_DIR}/*.cpp
+    ${PGTEST_SOURCE_DIR}/*.cpp
   )
+  list(FILTER _TESTS_SOURCES EXCLUDE REGEX "${PGTEST_SOURCE_DIR}/main\\.cpp$")
 
   add_executable(pgtest_tests ${_TESTS_SOURCES})
+
+  target_include_directories(pgtest_tests
+  PRIVATE
+    ${PGTEST_INCLUDE_DIR}
+    ${CMAKE_BINARY_DIR}/generated
+)
 
   target_link_libraries(pgtest_tests
     PRIVATE

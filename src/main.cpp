@@ -3,6 +3,8 @@
 
 #include <iostream>
 
+#include "pgtest/plan/plan_builder.hpp"
+#include "pgtest/plan/validator.hpp"
 #include "pgtest/yaml/parser.hpp"
 
 int
@@ -15,18 +17,14 @@ main() {
       pgtest::yaml::load_file(board_file), board_file);
     const auto suite = pgtest::yaml::parse_suite(
       pgtest::yaml::load_file(suite_file), suite_file);
+    const auto plan = pgtest::plan::plan_builder_t{}.build(board, suite, {});
 
-    std::cout << "Board: " << board.metadata.id << std::endl
-              << "Suite: " << suite.metadata.id << std::endl
-              << "API version: " << board.metadata.api_version << std::endl
-              << "Transports: " << board.transports.size() << std::endl
-              << "Steps: " << suite.sequence.size() << std::endl;
+    std::cout << "Plan ready: " << plan.suite_id
+              << ", steps: " << plan.sequence.size() << std::endl;
 
-    for (const auto &step : suite.sequence) {
-      std::cout << "\t- " << step.name << std::endl;
-    }
-
-    std::cout << "\nYAML parsing successful." << std::endl;
+  } catch (const pgtest::plan::plan_error_t &e) {
+    std::cerr << e.what() << std::endl;
+    return 2;
   } catch (const pgtest::yaml::parse_error_t &e) {
     std::cerr << e.what() << std::endl;
     return 2;

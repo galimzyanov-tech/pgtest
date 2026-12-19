@@ -1,0 +1,9 @@
+flowchart LR
+ A["board.yaml"] --> L["Loader"]
+ B["suite.yaml"] --> L
+ C["blocks и limits · 0.3"] -.-> L
+ L --> P["PlanBuilder"]
+ V["CLI --var"] --> P
+ P --> Q{"Все ссылки верны?"}
+ Q -->|да| E["ExecutionPlan"] --> R["Runner"]
+ Q -->|нет| X["Файл, строка, ключ"]

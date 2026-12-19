@@ -56,4 +56,4 @@ PG Test не заменяет прошивку, unit-test framework или из�
 
 ---
 
-© 2026 «Галимзянов Тех»
+[© 2026 «Галимзянов Тех»](https://galimzyanov.tech/?utm_source=github&utm_medium=readme&utm_campaign=pgtest)

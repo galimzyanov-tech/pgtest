@@ -1,0 +1,7 @@
+flowchart LR
+ A["StepExecutor"] --> B["PluginHost"]
+ B <-->|JSON-RPC · stdio| C["Python / Go"]
+ C --> D["PSU · питание"]
+ C --> E["DMM · измерение"]
+ C -.-> F["stderr · журнал"]
+ B --> G["Ядро · проверка допуска"]

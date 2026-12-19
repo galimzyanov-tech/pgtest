@@ -76,3 +76,7 @@ Debug*
 # Conan
 CMakeUserPresets.json
 .aider*
+
+# Internal documentation
+*_private.*
+*_private/

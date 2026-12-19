@@ -1,0 +1,17 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
+api_version: "0.1"
+id: cli_test
+
+sequence:
+  - name: Reset
+    action: reset
+    params:
+      method: command
+
+  - name: Boot
+    action: expect
+    transport: "{{ vars.channel }}"
+    pattern: "{{ vars.reply }}"
+    timeout_ms: 1000

@@ -73,16 +73,47 @@ TEST_CASE("Plan dump excludes user strings and preserves action order") {
   const auto json = nlohmann::json::parse(raw);
   REQUIRE(json.at("redacted") == true);
 
+  // Проверка экспортированных транспортов
+  const auto &transports = json.at("transports");
+
+  REQUIRE(transports.is_array());
+  REQUIRE(transports.size() == 1);
+
+  const auto &id = transports.at(0).at("id");
+
+  REQUIRE(id.is_number_unsigned());
+
+  // Проверка количества и порядка действий.
   const auto &sequence = json.at("sequence");
+
+  REQUIRE(sequence.is_array());
   REQUIRE(sequence.size() == 4);
 
-  REQUIRE(sequence[0].at("action") == "reset");
-  REQUIRE(sequence[1].at("verify") == true);
-  REQUIRE(sequence[2].at("transport_id") == json.at("transports")[0].at("id"));
-  REQUIRE(sequence[3].at("timeout_ms") == 100);
-  REQUIRE(sequence[3].at("has_on_fail") == true);
+  REQUIRE(sequence.at(0).at("action") == "reset");
+  REQUIRE(sequence.at(1).at("action") == "flash");
+  REQUIRE(sequence.at(2).at("action") == "send");
+  REQUIRE(sequence.at(3).at("action") == "expect");
 
-  REQUIRE(json.at("cleanup")[0].at("time_ms") == 10);
+  // Проверка параметров действий.
+  REQUIRE(sequence.at(1).at("verify") == true);
+  REQUIRE(sequence.at(2).at("timeout_ms") == 50);
+  REQUIRE(sequence.at(3).at("timeout_ms") == 100);
+
+  // Проверка ссылок на транспорт.
+  REQUIRE(sequence.at(2).at("transport_id") == id);
+  REQUIRE(sequence.at(3).at("transport_id") == id);
+
+  // Проверка наличия обработчика ошибки.
+  REQUIRE(sequence.at(3).at("has_on_fail") == true);
+
+  // Проверка последовательности завершения.
+  const auto &cleanup = json.at("cleanup");
+
+  REQUIRE(cleanup.is_array());
+  REQUIRE(cleanup.size() == 1);
+
+  REQUIRE(cleanup.at(0).at("action") == "wait");
+  REQUIRE(cleanup.at(0).at("time_ms") == 10);
 
   // Исходный план остаётся неизменным.
   REQUIRE(

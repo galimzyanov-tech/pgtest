@@ -20,13 +20,25 @@ public:
       : transport_(a_transport),
         session_(a_transport.session()) {}
 
+  // Исполнение с подготовленным дедлайном.
   bool
-  send(const std::string &a_data, milliseconds_t a_timeout) {
-    return transport_.write_all(a_data, clock_t::now() + a_timeout);
+  send(const std::string &a_data, const operation_t &a_op) {
+    return a_op.active() && transport_.write_all(a_data, a_op) && a_op.active();
   }
 
   bool
-  expect(const std::string &a_pattern, milliseconds_t a_timeout);
+  expect(const std::string &a_pattern, const operation_t &a_op);
+
+  // Перегрузки для самостоятельного использования канала.
+  bool
+  send(const std::string &a_data, milliseconds_t a_timeout) {
+    return send(a_data, operation_t::after(a_timeout));
+  }
+
+  bool
+  expect(const std::string &a_pattern, milliseconds_t a_timeout) {
+    return expect(a_pattern, operation_t::after(a_timeout));
+  }
 
 private:
   ports::i_transport_t &transport_;

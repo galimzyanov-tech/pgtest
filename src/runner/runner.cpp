@@ -14,19 +14,21 @@ runner_t::run(
   const std::string            &a_run_id,
   const std::string            &a_serial,
   const execute_t              &a_execute,
-  report::i_event_sink         &a_sink) const {
+  report::i_event_sink         &a_sink,
+  std::stop_token               a_stop) const {
   using kind_t = report::event_kind_t;
 
   if (a_run_id.empty() || !a_execute || a_plan.sequence.empty()) {
     throw std::invalid_argument("Invalid run request");
   }
 
-  // полноценная поддержка cleanup появится только в 1.4.3
+  // Поддержка cleanup появится в пункте 4.2.3.
   if (!a_plan.cleanup.empty()) {
     throw std::invalid_argument("Cleanup is not implemented yet");
   }
 
   run_result_t result;
+
   result.run_id        = a_run_id;
   result.board_id      = a_plan.board.metadata.id;
   result.suite_id      = a_plan.suite_id;
@@ -64,21 +66,39 @@ runner_t::run(
   for (const auto &step : a_plan.sequence) {
     step_result_t current;
 
-    if (stopped) {
+    // Прогон отменён до начала очередного шага.
+    if (a_stop.stop_requested()) {
+      current.status  = status_t::skip;
+      current.code    = error_code_t::cancelled;
+      current.message = "Run cancelled";
+    }
+    // Предыдущий шаг завершился с ошибкой.
+    else if (stopped) {
       current.status  = status_t::skip;
       current.message = "Previous step failed";
-    } else {
+    }
+    // Выполнение очередного шага.
+    else {
       emit(kind_t::step_started, step.name, std::nullopt);
       const auto begin = clock_t::now();
       try {
-        current = a_execute(step);
+        if (!a_stop.stop_requested()) {
+          current = a_execute(step, a_stop);
+        }
       } catch (...) {
         current.status  = status_t::error;
         current.message = "Unexpected executor exception";
       }
-
+      // Контроль отмены после возврата исполнителя.
+      if (a_stop.stop_requested()) {
+        current = {
+          step.name,
+          status_t::error,
+          error_code_t::cancelled,
+          "Cancelled",
+        };
+      }
       current.duration = elapsed(begin);
-
       if (current.status == status_t::pass) {
         passed = true;
       } else if (current.status != status_t::skip) {
@@ -92,7 +112,11 @@ runner_t::run(
     result.steps.push_back(std::move(current));
   }
 
-  if (!stopped && passed) {
+  result.cancelled = a_stop.stop_requested();
+
+  if (result.cancelled) {
+    result.status = status_t::error;
+  } else if (!stopped && passed) {
     result.status = status_t::pass;
   }
 

@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "pgtest/core/types.hpp"
+#include "pgtest/core/operation.hpp"
 
 namespace pgtest::ports {
 
@@ -12,11 +12,9 @@ public:
   virtual ~i_reset_t() = default;
 
   virtual void
-  reset(deadline_t a_deadline) = 0;
+  reset(const operation_t &a_op) = 0;
 };
 
-// @TODO(galimzyanov, 19/12/26): Реализовать в будущем следующие классы сброса
-// платы
 class command_reset_t : public i_reset_t {};
 class serial_reset_t : public i_reset_t {};
 class plugin_reset_t : public i_reset_t {};

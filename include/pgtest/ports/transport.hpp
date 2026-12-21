@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-#include "pgtest/core/types.hpp"
+#include "pgtest/core/operation.hpp"
 
 namespace pgtest::ports {
 
@@ -36,10 +36,10 @@ public:
   }
 
   virtual bool
-  write_all(const std::string &a_data, deadline_t a_deadline) = 0;
+  write_all(const std::string &a_data, const operation_t &a_op) = 0;
 
   virtual std::size_t
-  read_some(std::span<char> a_dst, deadline_t a_deadline) = 0;
+  read_some(std::span<char> a_dst, const operation_t &a_op) = 0;
 
 private:
   virtual void
@@ -63,10 +63,10 @@ public:
   std::vector<std::string> outgoing;
 
   bool
-  write_all(const std::string &a_data, deadline_t a_deadline) override;
+  write_all(const std::string &a_data, const operation_t &a_op) override;
 
   std::size_t
-  read_some(std::span<char> a_dst, deadline_t a_deadline) override;
+  read_some(std::span<char> a_dst, const operation_t &a_op) override;
 
 private:
   void

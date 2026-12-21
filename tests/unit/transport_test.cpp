@@ -123,11 +123,11 @@ TEST_CASE("Continuous noise cannot extend the expect deadline") {
     std::size_t        reads = 0;
 
     std::size_t
-    read_some(std::span<char> a_dst, pgtest::deadline_t a_deadline) override {
+    read_some(std::span<char> a_dst, const pgtest::operation_t &a_op) override {
+      const auto a_deadline = a_op.deadline;
       if (++reads == 1) {
         deadline = a_deadline;
       }
-      // Защита теста от бесконечного исполнения.
       if (a_deadline != deadline || pgtest::clock_t::now() > deadline + 1s) {
         throw std::runtime_error("Deadline extended or ignored");
       }
@@ -146,7 +146,7 @@ TEST_CASE("Continuous noise cannot extend the expect deadline") {
 TEST_CASE("Invalid RX count is an adapter error") {
   struct broken_t : fake_transport_t {
     std::size_t
-    read_some(std::span<char> a_dst, pgtest::deadline_t) override {
+    read_some(std::span<char> a_dst, const pgtest::operation_t &) override {
       return a_dst.size() + 1;
     }
   } uart;

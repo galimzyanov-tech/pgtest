@@ -4,6 +4,7 @@
 #pragma once
 
 #include <functional>
+#include <stop_token>
 #include <vector>
 
 #include "pgtest/core/status.hpp"
@@ -21,13 +22,14 @@ struct run_result_t {
 
   status_t                   status = status_t::error;
   std::vector<step_result_t> steps;
-
-  milliseconds_t duration{0};
+  milliseconds_t             duration{0};
+  bool                       cancelled = false;
 };
 
 class runner_t {
 public:
-  using execute_t = std::function<step_result_t(const step_t &)>;
+  using execute_t =
+    std::function<step_result_t(const step_t &, std::stop_token)>;
 
   run_result_t
   run(
@@ -35,7 +37,8 @@ public:
     const std::string            &a_run_id,
     const std::string            &a_serial,
     const execute_t              &a_execute,
-    report::i_event_sink         &a_sink) const;
+    report::i_event_sink         &a_sink,
+    std::stop_token               a_stop = {}) const;
 };
 
 } // namespace pgtest::runner

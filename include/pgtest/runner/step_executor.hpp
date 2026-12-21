@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <stop_token>
+
 #include "pgtest/core/error.hpp"
 #include "pgtest/core/status.hpp"
 #include "pgtest/core/step.hpp"
@@ -24,7 +26,7 @@ public:
       : context_(a_context) {}
 
   step_result_t
-  execute(const step_t &a_step);
+  execute(const step_t &a_step, std::stop_token a_stop = {});
 
 private:
   run_context_t &context_;

@@ -58,6 +58,7 @@ target_include_directories(pgtest
 # Зависимости
 # -----------------------------------------------------------------------------
 
+find_package(Threads REQUIRED)
 find_package(yaml-cpp CONFIG REQUIRED)
 find_package(CLI11 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
@@ -67,6 +68,7 @@ find_package(kainjow_mustache CONFIG REQUIRED)
 
 target_link_libraries(pgtest
   PRIVATE
+    Threads::Threads
     yaml-cpp::yaml-cpp
     CLI11::CLI11
     nlohmann_json::nlohmann_json
@@ -100,6 +102,7 @@ if(BUILD_TESTING)
 
   target_link_libraries(pgtest_tests
     PRIVATE
+      Threads::Threads
       yaml-cpp::yaml-cpp
       CLI11::CLI11
       nlohmann_json::nlohmann_json

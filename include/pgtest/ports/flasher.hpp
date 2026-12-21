@@ -5,7 +5,7 @@
 
 #include <filesystem>
 
-#include "pgtest/ports/transport.hpp"
+#include "pgtest/core/operation.hpp"
 
 namespace pgtest::ports {
 
@@ -17,11 +17,9 @@ public:
   flash(
     const std::filesystem::path &a_firmware,
     bool                         a_verify,
-    deadline_t                   a_deadline) = 0;
+    const operation_t           &a_op) = 0;
 };
 
-// @TODO(galimzynov, 19/12/26): Реализовать в будущем следующие классы прошивки
-// ПЗУ
 class command_flasher_t : public i_flasher_t {};
 class plugin_flasher_t : public i_flasher_t {};
 

@@ -7,12 +7,6 @@
 
 namespace pgtest::ports {
 
-void
-fake_transport_t::open() {}
-
-void
-fake_transport_t::close() noexcept {}
-
 bool
 fake_transport_t::write_all(const std::string &a_data, deadline_t a_deadline) {
   if (clock_t::now() >= a_deadline) {
@@ -22,14 +16,30 @@ fake_transport_t::write_all(const std::string &a_data, deadline_t a_deadline) {
   return true;
 }
 
-std::optional<std::string>
-fake_transport_t::read_some(deadline_t a_deadline) {
-  if (clock_t::now() >= a_deadline || incoming.empty()) {
-    return std::nullopt;
+std::size_t
+fake_transport_t::read_some(std::span<char> a_dst, deadline_t a_deadline) {
+  if (a_dst.empty()) {
+    throw std::invalid_argument("Empty RX destination");
   }
-  auto data = std::move(incoming.front());
-  incoming.pop_front();
-  return data;
+
+  while (!incoming.empty() && clock_t::now() < a_deadline) {
+    auto &chunk  = incoming.front();
+
+    const auto n = std::min(chunk.size(), a_dst.size());
+    std::copy_n(chunk.data(), n, a_dst.data());
+
+    if (n == chunk.size()) {
+      incoming.pop_front();
+    } else {
+      chunk.erase(0, n);
+    }
+
+    if (n != 0) {
+      return n;
+    }
+  }
+
+  return 0;
 }
 
 } // namespace pgtest::ports

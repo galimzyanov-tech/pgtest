@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
 #include <deque>
-#include <optional>
+#include <span>
+#include <string>
 #include <vector>
 
 #include "pgtest/core/types.hpp"
@@ -15,17 +18,38 @@ class i_transport_t {
 public:
   virtual ~i_transport_t() = default;
 
-  virtual void
-  open() = 0;
+  void
+  open() {
+    ++session_;
+    do_open();
+  }
 
-  virtual void
-  close() noexcept = 0;
+  void
+  close() noexcept {
+    ++session_;
+    do_close();
+  };
+
+  std::uint64_t
+  session() const noexcept {
+    return session_;
+  }
 
   virtual bool
   write_all(const std::string &a_data, deadline_t a_deadline) = 0;
 
-  virtual std::optional<std::string>
-  read_some(deadline_t a_deadline) = 0;
+  virtual std::size_t
+  read_some(std::span<char> a_dst, deadline_t a_deadline) = 0;
+
+private:
+  virtual void
+  do_open() = 0;
+
+  virtual void
+  do_close() noexcept = 0;
+
+private:
+  std::uint64_t session_ = 0;
 };
 
 // @TODO(galimzyanov, 19/12/26): Реализовать в будущем реализацию следующих
@@ -38,17 +62,22 @@ public:
   std::deque<std::string>  incoming;
   std::vector<std::string> outgoing;
 
-  void
-  open() override;
-
-  void
-  close() noexcept override;
-
   bool
   write_all(const std::string &a_data, deadline_t a_deadline) override;
 
-  std::optional<std::string>
-  read_some(deadline_t a_deadline) override;
+  std::size_t
+  read_some(std::span<char> a_dst, deadline_t a_deadline) override;
+
+private:
+  void
+  do_open() override {
+    incoming.clear();
+  }
+
+  void
+  do_close() noexcept override {
+    incoming.clear();
+  }
 };
 
 } // namespace pgtest::ports

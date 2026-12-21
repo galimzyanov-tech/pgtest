@@ -1,4 +1,4 @@
-name: Validate examples
+name: Build and test
 
 on:
   - push
@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   examples:
-    name: Validate YAML examples
+    name: Build and test PG Test
 
     runs-on: ubuntu-24.04
 
@@ -43,15 +43,13 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$PWD/build/ci/conan_toolchain.cmake" \
             -DBUILD_TESTING=ON
 
-      - name: Build PG Test
+      - name: Build PG Test and tests
         run: |
           cmake --build build/ci \
-            --target pgtest \
             --parallel 2
 
-      - name: Validate examples
+      - name: Run CTest
         run: |
           ctest --test-dir build/ci \
-            -R '^examples\.validate$' \
             --no-tests=error \
             --output-on-failure

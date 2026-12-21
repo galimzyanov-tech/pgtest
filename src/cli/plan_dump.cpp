@@ -62,7 +62,7 @@ dump_plan(const plan::execution_plan_t &a_plan) {
             std::is_same_v<T, send_action_t>
             || std::is_same_v<T, expect_action_t>) {
             row["action"] =
-              std::is_same_v<T, send_action_t> ? "send" : "except";
+              std::is_same_v<T, send_action_t> ? "send" : "expect";
             row["transport_id"] = ids.at(action.transport);
             row["timeout_ms"]   = action.timeout.count();
           } else {

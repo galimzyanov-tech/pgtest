@@ -1,0 +1,14 @@
+api_version: "0.1"
+id: unknown_transport
+
+sequence:
+  - name: Reset
+    action: reset
+    params:
+      method: command
+
+  - name: Boot
+    action: expect
+    transport: uart9
+    pattern: "BOOT_OK"
+    timeout_ms: 1000

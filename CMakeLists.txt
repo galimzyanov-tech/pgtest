@@ -1,3 +1,6 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
 cmake_minimum_required(VERSION 3.20)
 
 project(pgtest
@@ -108,8 +111,20 @@ if(BUILD_TESTING)
 
   include(Catch)
   catch_discover_tests(pgtest_tests)
-endif()
 
+  # ---------------------------------------------------------------------------
+  # Интеграционная проверка примеров конфигураций
+  # ---------------------------------------------------------------------------
+
+  add_test(
+    NAME examples.validate
+
+    COMMAND "${CMAKE_COMMAND}"
+      "-DPGTEST=$<TARGET_FILE:pgtest>"
+      -P "${PGTEST_TESTS_DIR}/examples.cmake"
+  )
+
+endif()
 # -----------------------------------------------------------------------------
 # Установка проекта
 # -----------------------------------------------------------------------------

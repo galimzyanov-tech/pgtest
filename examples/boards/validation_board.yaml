@@ -1,0 +1,25 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
+# Only for pgtest validate.
+
+api_version: "0.1"
+id: validation_board
+
+transports:
+  uart0:
+    type: serial
+    port: "PGTEST_VALIDATION_ONLY"
+    baudrate: 115200
+
+flasher:
+  type: command
+  command: "pgtest-validation-only flash {{ firmware }}"
+
+reset:
+  type: command
+  command: "pgtest-validation-only reset"
+
+vars:
+  image: "examples/firmware/validation.txt"
+  expected_version: "1.0.0"

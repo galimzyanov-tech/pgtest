@@ -31,7 +31,7 @@ PG Test запускает испытания embedded-устройств на �
 ### 1.1. Согласовать формат
 
 - [x] Сверить README, docs/arch.md, docs/yaml_spec.md и examples. Завершить согласование по пункту 4.1.2.
-- [ ] Согласовать примеры по пункту 4.1.3. Сохранить factory_smoke и добавить mvp_smoke без include и plugin.
+- [x] Согласовать примеры по пункту 4.1.3. Сохранить factory_smoke и добавить mvp_smoke без include и plugin.
 - [x] Определить единый синтаксис переменных. Для vars приоритет от низкого к высокому — board.vars, suite.environment, CLI. Явная ссылка board.vars читает исходное значение.
 - [x] Зафиксировать семантику времени и кодов выхода в arch.md.
 
@@ -87,48 +87,31 @@ PG Test запускает испытания embedded-устройств на �
 
 ## 2. Предлагаемый интерфейс CLI и YAML
 
-Пример описывает целевой сценарий MVP с независимым reset
-и настроенным адаптером прошивки.
+Эталонный сценарий
+[mvp_smoke.yaml](../examples/suites/mvp_smoke.yaml)
+содержит шесть шагов и все пять действий MVP.
 
-Файл mvp_smoke.yaml будет добавлен в рамках пункта 4.1.3.
+Для проверки подготовки плана используется
+[validation_board.yaml](../examples/boards/validation_board.yaml).
 
-Поддерживаемый синтаксис действий определён
-в [спецификации YAML](yaml_spec.md).
+```bash
+pgtest validate \
+    --board examples/boards/validation_board.yaml \
+    --suite examples/suites/mvp_smoke.yaml
+```
+
+Учебная конфигурация предназначена исключительно
+для проверки плана.
+
+Для запуска на оборудовании потребуется конфигурация
+реальной платы с подходящим образом прошивки
+и независимым сбросом.
 
 Подключение физических адаптеров запланировано
 на этапе 1.5.
 
-```bash
-pgtest validate --board examples/boards/demo_board.yaml --suite examples/suites/mvp_smoke.yaml
-pgtest run --board examples/boards/demo_board.yaml --suite examples/suites/mvp_smoke.yaml --serial-number SN-000001 --out reports/SN-000001
-```
-
-```yaml
-api_version: "0.1"
-id: mvp_smoke
-sequence:
-  - name: Прошивка
-    action: flash
-    params: { verify: true }
-  - name: Сброс
-    action: reset
-    params: { method: command }
-  - name: Загрузка
-    action: expect
-    transport: uart0
-    pattern: "BOOT_OK"
-    timeout_ms: 3000
-  - name: Запрос версии
-    action: send
-    transport: uart0
-    send: "version\n"
-    timeout_ms: 1000
-  - name: Ответ
-    action: expect
-    transport: uart0
-    pattern: "FW v{{ vars.expected_version }}\r\n"
-    timeout_ms: 1000
-```
+Поддерживаемый синтаксис действий определён
+в [спецификации YAML](yaml_spec.md).
 
 Окончание строки должно совпадать с протоколом устройства. На производстве привязать ответ к текущему запросу и сравнивать полное поле версии.
 
@@ -200,12 +183,12 @@ ERROR имеет приоритет над FAIL и TIMEOUT. Пустой пла�
 
 #### 4.1.3. Подготовить эталонные примеры
 
-- [ ] Сохранить рабочий factory_smoke.yaml.
-- [ ] Добавить mvp_smoke.yaml с полным набором действий MVP.
-- [ ] Согласовать версию расширенного примера с include.
-- [ ] Подготовить тестовый файл прошивки для проверки validate.
-- [ ] Добавить примеры некорректных конфигураций.
-- [ ] Добавить автоматическую проверку примеров в CI.
+- [x] Сохранить рабочий factory_smoke.yaml.
+- [x] Добавить mvp_smoke.yaml с полным набором действий MVP.
+- [x] Согласовать версию расширенного примера с include.
+- [x] Подготовить тестовый файл прошивки для проверки validate.
+- [x] Добавить примеры некорректных конфигураций.
+- [x] Добавить автоматическую проверку примеров в CI.
 
 Приёмка — все поддерживаемые примеры проходят validate.
 Примеры с неподдерживаемыми возможностями явно обозначены.

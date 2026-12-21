@@ -1,8 +1,8 @@
 # Copyright 2026 Galimzyanov Kirill
 # SPDX-License-Identifier: Apache-2.0
 
-# examples/limits/demo_board.rev_A.yaml
-api_version: "0.1"
+# Draft for 0.3. Unsupported by YAML API 0.1.
+api_version: "0.3"
 id: "limit_demo_board"
 board_id: "demo_board"
 revision: "A"

@@ -1,0 +1,38 @@
+# Copyright 2026 Galimzyanov Kirill
+# SPDX-License-Identifier: Apache-2.0
+
+api_version: "0.1"
+id: mvp_smoke
+
+sequence:
+  - name: Flash
+    action: flash
+    params:
+      verify: true
+
+  - name: Reset
+    action: reset
+    params:
+      method: command
+
+  - name: Boot
+    action: expect
+    transport: uart0
+    pattern: "BOOT_OK"
+    timeout_ms: 3000
+
+  - name: Stabilize
+    action: wait
+    time_ms: 100
+
+  - name: Query
+    action: send
+    transport: uart0
+    send: "version\n"
+    timeout_ms: 1000
+
+  - name: Version
+    action: expect
+    transport: uart0
+    pattern: "FW v{{ vars.expected_version }}\r\n"
+    timeout_ms: 1000

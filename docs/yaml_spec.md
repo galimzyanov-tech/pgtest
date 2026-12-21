@@ -58,20 +58,45 @@ description: "Demonstration board"
 
 ## 3. Структура каталогов
 
-Рекомендуемая организация конфигураций:
+В репозитории примеры конфигураций разделены
+по назначению.
 
 ```text
 examples/
 ├── boards/
-│   └── demo_board.yaml
+│   ├── demo_board.yaml
+│   └── validation_board.yaml
 ├── suites/
-│   └── factory_smoke.yaml
-├── blocks/
-└── limits/
+│   ├── factory_smoke.yaml
+│   └── mvp_smoke.yaml
+├── firmware/
+│   └── validation.txt
+├── invalid/
+│   ├── missing_timeout.yaml
+│   └── unknown_transport.yaml
+└── drafts/
+    └── 0.3/
+        ├── suites/
+        ├── blocks/
+        └── limits/
 ```
 
-Каталоги blocks и limits предназначены
-для расширений будущих версий.
+| Каталог  | Назначение                     |
+| -------- | ------------------------------ |
+| boards   | Конфигурации устройств         |
+| suites   | Сценарии испытаний             |
+| firmware | Тестовые файлы                 |
+| invalid  | Некорректные конфигурации      |
+| drafts   | Проекты будущих версий формата |
+
+Конфигурация validation_board и файл validation.txt
+предназначены только для проверки подготовки плана.
+
+Сценарии из invalid демонстрируют ошибки структурной
+и семантической валидации.
+
+Конфигурации из drafts могут содержать неподдерживаемые
+текущей версией приложения поля и действия.
 
 ## 4. Конфигурация Board
 

@@ -209,11 +209,79 @@ pgtest run \
 
 ## Примеры
 
-- [Конфигурация демонстрационной платы](examples/boards/demo_board.yaml)
-- [Базовый сценарий испытаний](examples/suites/factory_smoke.yaml)
+Запускайте команды из корня репозитория.
 
-Расширенные примеры могут содержать возможности будущих
-версий формата YAML.
+Пути к файлам прошивки разрешаются относительно
+рабочего каталога процесса.
+
+| Конфигурация платы                                        | Сценарий                                            | Шагов |
+| --------------------------------------------------------- | --------------------------------------------------- | ----: |
+| [demo_board](examples/boards/demo_board.yaml)             | [factory_smoke](examples/suites/factory_smoke.yaml) |     4 |
+| [validation_board](examples/boards/validation_board.yaml) | [mvp_smoke](examples/suites/mvp_smoke.yaml)         |     6 |
+
+### Базовый сценарий
+
+```bash
+pgtest validate \
+    --board examples/boards/demo_board.yaml \
+    --suite examples/suites/factory_smoke.yaml
+```
+
+### Полный сценарий MVP
+
+Сценарий демонстрирует все пять поддерживаемых
+типов действий.
+
+```bash
+pgtest validate \
+    --board examples/boards/validation_board.yaml \
+    --suite examples/suites/mvp_smoke.yaml
+```
+
+Ожидаемый результат:
+
+```text
+Plan valid. Steps: 6
+```
+
+> Конфигурация validation_board предназначена
+> исключительно для команды validate.
+>
+> Команды прошивки и сброса являются демонстрационными.
+> Файл validation.txt используется для проверки
+> существования файла и непригоден для прошивки устройства.
+
+### Отрицательные примеры
+
+Каталог [examples/invalid](examples/invalid/)
+содержит заведомо некорректные конфигурации
+для демонстрации диагностики.
+
+| Пример                 | Ожидаемая ошибка       |
+| ---------------------- | ---------------------- |
+| missing_timeout.yaml   | Отсутствует timeout_ms |
+| unknown_transport.yaml | Неизвестный транспорт  |
+
+### Экспериментальные конфигурации
+
+Каталог [examples/drafts](examples/drafts/)
+содержит проекты конфигураций будущих версий.
+
+Возможности include, blocks и limits находятся
+на стадии проектирования.
+
+### Автоматическая проверка
+
+После сборки проекта с включённым BUILD_TESTING
+проверку примеров можно запустить через CTest.
+
+```bash
+ctest --test-dir build/debug \
+    -R examples.validate \
+    --output-on-failure
+```
+
+Проверка выполняется без подключения оборудования.
 
 ## Репозитории
 

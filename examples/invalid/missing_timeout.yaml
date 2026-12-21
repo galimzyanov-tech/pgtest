@@ -1,0 +1,8 @@
+api_version: "0.1"
+id: missing_timeout
+
+sequence:
+  - name: Query
+    action: send
+    transport: uart0
+    send: "version\n"

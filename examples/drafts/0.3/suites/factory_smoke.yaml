@@ -1,8 +1,8 @@
 # Copyright 2026 Galimzyanov Kirill
 # SPDX-License-Identifier: Apache-2.0
 
-# examples/suites/factory_smoke.yaml
-api_version: "0.1"
+# Draft for 0.3. Unsupported by YAML API 0.1.
+api_version: "0.3"
 id: "factory_smoke"
 description: "Factory smoke for demo_board"
 
